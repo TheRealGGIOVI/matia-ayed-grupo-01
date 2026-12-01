@@ -26,13 +26,59 @@ def leer_inventario(ruta=RUTA_INVENTARIO):
 
 def analizar_inventario(inventario):
     """Recuento de imágenes y etiquetas por código, parejas y problemas de nombre."""
-    # TODO: Para cada archivo a del inventario:
-    #   - imagen: extensión en EXT_IMAGEN y subcarpeta 'images' -> añadid (carpeta, base) a bases_imagen
-    #   - etiqueta: extensión TXT y subcarpeta 'labels' -> añadid (carpeta, base) a bases_etiqueta
-    #   - el resto, ignoradlo
-    #   - codigo_de_nombre(base): si es '', anotad el problema; si no, sumad 1 en su diccionario
-    # Después, con diferencias de conjuntos: imágenes sin etiqueta y etiquetas sin imagen.
-    return {}, {}, {}, []
+    bases_imagen = set()
+    bases_etiqueta = set()
+    conteo_imagenes = {}
+    conteo_etiquetas = {}
+    conteo_split = {}
+    problemas = []
+
+    for a in inventario:
+        carpeta = a["carpeta"]
+        base = a["base"]
+        extension = a["extension"].upper()
+
+
+        # Procesar imagen
+        if extension in EXT_IMAGEN and a["subcarpeta"] == "images":
+            # Conteo por carpeta (split)
+            conteo_split[carpeta] = conteo_split.get(carpeta, 0) + 1
+
+            bases_imagen.add((carpeta, base))
+
+        # Procesar etiqueta
+        elif extension == "TXT" and a["subcarpeta"] == "labels":
+            bases_etiqueta.add((carpeta, base))
+
+    # Calcular diferencias: imágenes sin etiqueta, etiquetas sin imagen
+    imagenes_sin_etiqueta = bases_imagen - bases_etiqueta
+    etiquetas_sin_imagen = bases_etiqueta - bases_imagen
+
+    # Problemas de nombres de imagen
+    for carpeta, base in bases_imagen:
+        codigo = codigo_de_nombre(base)
+        if not codigo:
+            problemas.append((carpeta, base, "nombre de imagen sin código"))
+        else:
+            conteo_imagenes[codigo] = conteo_imagenes.get(codigo, 0) + 1
+
+    # Problemas de nombres de etiqueta
+    for carpeta, base in bases_etiqueta:
+        codigo = codigo_de_nombre(base)
+        if not codigo:
+            problemas.append((carpeta, base, "nombre de etiqueta sin código"))
+        else:
+            conteo_etiquetas[codigo] = conteo_etiquetas.get(codigo, 0) + 1
+
+    # Imagenes sin pareja
+    for carpeta, base in imagenes_sin_etiqueta:
+        problemas.append((carpeta, base, "imagen sin etiqueta .txt"))
+
+    # Etiquetas sin pareja
+    for carpeta, base in etiquetas_sin_imagen:
+        problemas.append((carpeta, base, "etiqueta sin imagen"))
+
+    return conteo_imagenes, conteo_etiquetas, conteo_split, problemas
 
 
 def pruebas():
