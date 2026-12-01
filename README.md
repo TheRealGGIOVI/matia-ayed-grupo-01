@@ -38,11 +38,10 @@ py -3 retos/reto0_comprobar.py           # debe decir: config_local.py (datos re
 
 ```
 herramienta/   lector_excel.py, configuracion.py, utiles.py, graficos.py   (hechos: no hace falta tocarlos)
-               normalizar.py                                               (Reto 2 hecho · Reto 4 pendiente)
-               listar_archivos.sh                                          (pendiente para Reto 4)
-retos/         reto0_comprobar.py · reto1_contar.py · reto2_depurar.py · reto3_cajas.py  (completados)
-               reto4_imagenes.py · reto5_cruzar.py                                       (pendientes)
-docs/          RETOS.md · FORK_Y_GIT.md · INFORME_FALLOS_MEJORAS.md · reto1/ · reto2/
+               normalizar.py · listar_archivos.sh                          (completados en Retos 2 y 4)
+retos/         reto0_comprobar.py · reto1_contar.py · reto2_depurar.py · reto3_cajas.py · reto4_imagenes.py  (completados)
+               reto5_cruzar.py                                                                               (pendiente)
+docs/          RETOS.md · FORK_Y_GIT.md · INFORME_FALLOS_MEJORAS.md · reto1/ · reto2/ · reto3/ · reto4/
 datos_ejemplo/ Excel e imágenes inventados para programar y probar
 resultados/    lo que generan los retos (no se sube)
 ```
@@ -53,8 +52,8 @@ resultados/    lo que generan los retos (no se sube)
 |---|---|---|---|
 | **Reto 1** | `retos/reto1_contar.py` | Completado | Implementación de `contar_diccionario` ($O(n)$) y `repetidos`; informes y capturas en `docs/reto1/`. |
 | **Reto 2** | `herramienta/normalizar.py`, `retos/reto2_depurar.py` | Completado | Implementación de `normalizar_codigo`, `normalizar_texto`, `es_codigo_fabricante`, `agrupar_variantes` y `parecidas`; informes y capturas en `docs/reto2/`. |
-| **Reto 3** | `retos/reto3_cajas.py` | Completado | Implementación de `construir_indices`, `resolver` (por `id_material` y código normalizado con detección de ambigüedades) y `cantidad_valida`. |
-| **Reto 4** | `herramienta/listar_archivos.sh`, `herramienta/normalizar.py`, `retos/reto4_imagenes.py` | Pendiente | — |
+| **Reto 3** | `retos/reto3_cajas.py` | Completado | Implementación de `construir_indices`, `resolver` y `cantidad_valida`; informes y capturas en `docs/reto3/`. |
+| **Reto 4** | `herramienta/listar_archivos.sh`, `herramienta/normalizar.py`, `retos/reto4_imagenes.py` | Completado | Inventario en Bash, `codigo_de_nombre` y `analizar_inventario` con conjuntos; informes y capturas en `docs/reto4/`. |
 | **Reto 5** | `retos/reto5_cruzar.py` | Pendiente | — |
 
 ## Normas
